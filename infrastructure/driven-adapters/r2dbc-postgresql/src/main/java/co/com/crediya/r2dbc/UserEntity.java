@@ -1,16 +1,18 @@
 package co.com.crediya.r2dbc;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+
 import lombok.Data;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.boot.autoconfigure.domain.EntityScan;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.relational.core.mapping.Table;
 
-import java.util.Date;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 
-@Entity
-@Table(name="´user´")
+@EntityScan
+@Table(name="usuario")
 @Getter
 @RequiredArgsConstructor
 public class UserEntity {
@@ -18,9 +20,9 @@ public class UserEntity {
     private String id;
     private String firstName;
     private String lastName;
-    private Date birthDay;
+    private LocalDate birthDay;
     private String address;
-    private int tel;
+    private String phone;
     private String email;
-    private int balance;
+    private BigDecimal balance;
 }

@@ -1,9 +1,12 @@
 package co.com.crediya.r2dbc;
 
 import co.com.crediya.model.user.User;
+import co.com.crediya.model.user.gateways.UserRepository;
 import co.com.crediya.r2dbc.helper.ReactiveAdapterOperations;
 import org.reactivecommons.utils.ObjectMapper;
 import org.springframework.stereotype.Repository;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 
 @Repository
 public class MyReactiveRepositoryAdapter extends ReactiveAdapterOperations<
@@ -11,7 +14,7 @@ public class MyReactiveRepositoryAdapter extends ReactiveAdapterOperations<
     UserEntity/* change for adapter model */,
     String,
     MyReactiveRepository
-> {
+> implements UserRepository {
     public MyReactiveRepositoryAdapter(MyReactiveRepository repository, ObjectMapper mapper) {
         /**
          *  Could be use mapper.mapBuilder if your domain model implement builder pattern
@@ -21,4 +24,23 @@ public class MyReactiveRepositoryAdapter extends ReactiveAdapterOperations<
         super(repository, mapper, d -> mapper.map(d, User.class/* change for domain model */));
     }
 
+    @Override
+    public Flux<User> findAll() {
+        return super.findAll();
+    }
+
+    @Override
+    public Mono<User> save(User user) {
+        return super.save(user);
+    }
+
+    @Override
+    public Mono<User> findById(String id) {
+        return super.findById(id);
+    }
+
+    @Override
+    public Mono<Void> deleteUser(String id) {
+        return repository.deleteById(id);
+    }
 }

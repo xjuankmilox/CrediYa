@@ -1,10 +1,13 @@
 package co.com.crediya.r2dbc;
 
-import co.com.crediya.model.user.User;
+
 import org.springframework.data.repository.query.ReactiveQueryByExampleExecutor;
 import org.springframework.data.repository.reactive.ReactiveCrudRepository;
+import org.springframework.stereotype.Repository;
+
 
 // TODO: This file is just an example, you should delete or modify it
+@Repository
 public interface MyReactiveRepository extends ReactiveCrudRepository<UserEntity, String>, ReactiveQueryByExampleExecutor<UserEntity> {
 
 }

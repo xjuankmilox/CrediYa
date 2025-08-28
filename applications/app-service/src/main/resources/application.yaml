@@ -23,10 +23,10 @@ management:
 cors:
   allowed-origins: "http://localhost:4200,http://localhost:8080"
 adapters:
-  r2bdc:
+  r2dbc:
     host: "localhost"
-    port: "5433"
+    port: 5433
     database: "crediya"
     schema: "public"
-    username: "crediya"
-    password: "123456"
+    username: "postgres"
+    password: 123456

@@ -13,8 +13,7 @@ public class MyReactiveRepositoryAdapter extends ReactiveAdapterOperations<
         User/* change for domain model */,
     UserEntity/* change for adapter model */,
     String,
-    MyReactiveRepository
-> implements UserRepository {
+    MyReactiveRepository> implements UserRepository {
     public MyReactiveRepositoryAdapter(MyReactiveRepository repository, ObjectMapper mapper) {
         /**
          *  Could be use mapper.mapBuilder if your domain model implement builder pattern

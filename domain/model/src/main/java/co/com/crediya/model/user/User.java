@@ -1,6 +1,7 @@
 package co.com.crediya.model.user;
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 //import lombok.NoArgsConstructor;
 
@@ -10,12 +11,12 @@ import java.time.LocalDate;
 //@NoArgsConstructor
 @AllArgsConstructor
 public class User {
-    private String id;
+    private Long id;
     private String firstName;
     private String lastName;
     private LocalDate birthDay;
     private String address;
     private int tel;
     private String email;
-    private int balance;
+    private BigDecimal balance;
 }
